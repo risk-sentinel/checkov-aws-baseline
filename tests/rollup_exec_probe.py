@@ -38,7 +38,7 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-IMAGE = "risksentinel/sparc-auditor@sha256:a388fd08ebf64750d233f267a514d8bbd0bb3372f319b35f6098560026ee7f90"
+IMAGE = "risksentinel/sparc-auditor@sha256:a7597a9bd128b51e4d00c4c20f1477d94afbce612ec7656176aae84672d681a0"
 SOURCE = ROOT / "controls" / "CKV_AWS_24.rb"
 
 # id -> (rows literal, expected control status). "failed" on a compliant-looking

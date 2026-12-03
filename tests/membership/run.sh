@@ -25,7 +25,7 @@
 # backed up, and is Not Applicable ONLY when there are no volumes.
 set -euo pipefail
 
-IMAGE="${SPARC_AUDITOR_IMAGE:-risksentinel/sparc-auditor@sha256:a388fd08ebf64750d233f267a514d8bbd0bb3372f319b35f6098560026ee7f90}"
+IMAGE="${SPARC_AUDITOR_IMAGE:-risksentinel/sparc-auditor@sha256:a7597a9bd128b51e4d00c4c20f1477d94afbce612ec7656176aae84672d681a0}"
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT

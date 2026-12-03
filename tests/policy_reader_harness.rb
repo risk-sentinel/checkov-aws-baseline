@@ -4,7 +4,7 @@
 # Why this exists, measured rather than assumed
 # ---------------------------------------------
 # `cinc-auditor check` and `json` cover NOTHING in libraries/. Verified against
-# risksentinel/sparc-auditor@sha256:a388fd08ebf64750d233f267a514d8bbd0bb3372f319b35f6098560026ee7f90 by appending, in turn, a runtime NameError
+# risksentinel/sparc-auditor@sha256:a7597a9bd128b51e4d00c4c20f1477d94afbce612ec7656176aae84672d681a0 by appending, in turn, a runtime NameError
 # and then a syntax error to libraries/_policy_document.rb: both commands exited
 # 0 and printed "Valid: true — No errors, warnings, or offenses". (A syntax error
 # in a CONTROL file is barely better: `check` still says Valid: true and simply

@@ -16,7 +16,7 @@
 # NO key at all for a member the response omitted.
 #
 #     docker run --rm -v "$PWD:/work" -w /work --entrypoint ruby \
-#       risksentinel/sparc-auditor@sha256:a388fd08ebf64750d233f267a514d8bbd0bb3372f319b35f6098560026ee7f90 tests/collection_rollup_test.rb
+#       risksentinel/sparc-auditor@sha256:a7597a9bd128b51e4d00c4c20f1477d94afbce612ec7656176aae84672d681a0 tests/collection_rollup_test.rb
 #
 # `--entrypoint ruby` is not optional: the image's entrypoint is cinc-auditor, so
 # without it the command becomes `cinc-auditor ruby ...` and dies with "Could not

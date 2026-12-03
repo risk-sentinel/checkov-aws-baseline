@@ -5,7 +5,7 @@
 # condition path in the resource maps against the AWS SDK's own response model.
 #
 #     docker run --rm -v "$PWD:/work" -w /work \
-#       --entrypoint ruby risksentinel/sparc-auditor@sha256:a388fd08ebf64750d233f267a514d8bbd0bb3372f319b35f6098560026ee7f90 tools/lint_api_paths.rb
+#       --entrypoint ruby risksentinel/sparc-auditor@sha256:a7597a9bd128b51e4d00c4c20f1477d94afbce612ec7656176aae84672d681a0 tools/lint_api_paths.rb
 #
 # Why this is a lint and not a runtime guard
 # ------------------------------------------

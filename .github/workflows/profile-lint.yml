@@ -17,9 +17,9 @@ permissions:
 env:
   # Pinned by DIGEST, not by tag: a tag can be re-cut onto a different image and
   # every run after that silently assesses with something else. This digest is
-  # sparc-auditor v1.4.2, cosign-verified against the container-build-sign
+  # sparc-auditor v1.8.0, cosign-verified against the container-build-sign
   # workflow identity before it was pinned here.
-  AUDITOR_IMAGE: risksentinel/sparc-auditor@sha256:a388fd08ebf64750d233f267a514d8bbd0bb3372f319b35f6098560026ee7f90
+  AUDITOR_IMAGE: risksentinel/sparc-auditor@sha256:a7597a9bd128b51e4d00c4c20f1477d94afbce612ec7656176aae84672d681a0
 
 jobs:
   lint:
