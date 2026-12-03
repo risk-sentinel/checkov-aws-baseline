@@ -28,13 +28,13 @@ says so in its own description.
 ```bash
 # 1. Pull the profile's dependencies (inspec-aws).
 docker run --rm -v "$PWD:/work" -w /work \
-  risksentinel/sparc-auditor@sha256:a388fd08ebf64750d233f267a514d8bbd0bb3372f319b35f6098560026ee7f90 vendor . --overwrite
+  risksentinel/sparc-auditor@sha256:a7597a9bd128b51e4d00c4c20f1477d94afbce612ec7656176aae84672d681a0 vendor . --overwrite
 
 # 2. Run it. Nothing in inputs.yml is required for a first run: the defaults
 #    enumerate every enabled region in the Commercial partition.
 docker run --rm -v "$PWD:/work" -w /work \
   -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_SESSION_TOKEN \
-  risksentinel/sparc-auditor@sha256:a388fd08ebf64750d233f267a514d8bbd0bb3372f319b35f6098560026ee7f90 \
+  risksentinel/sparc-auditor@sha256:a7597a9bd128b51e4d00c4c20f1477d94afbce612ec7656176aae84672d681a0 \
   exec . -t aws:// --input-file inputs.yml --reporter cli json:hdf.json
 ```
 

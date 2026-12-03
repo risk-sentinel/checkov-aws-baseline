@@ -65,7 +65,7 @@ on:
       image:
         description: 'Pinned auditor image supplying cinc-auditor, hdf, saf and jq.'
         type: string
-        default: risksentinel/sparc-auditor@sha256:a388fd08ebf64750d233f267a514d8bbd0bb3372f319b35f6098560026ee7f90
+        default: risksentinel/sparc-auditor@sha256:a7597a9bd128b51e4d00c4c20f1477d94afbce612ec7656176aae84672d681a0
     secrets:
       AWS_ROLE_ARN:
         required: false
