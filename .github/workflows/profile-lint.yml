@@ -52,12 +52,26 @@ jobs:
           fi
           echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
 
+      # Pulled once, before anything uses it, so a registry failure (a rate
+      # limit, an outage) is reported as one. Left to the syntax loop, a failed
+      # pull would be reported against every file as a syntax error.
+      - name: Pull the auditor image
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            docker pull --quiet "${AUDITOR_IMAGE}" && exit 0
+            echo "::warning::docker pull failed (attempt ${attempt} of 3)"
+            sleep $((attempt * 15))
+          done
+          echo "::error::could not pull ${AUDITOR_IMAGE}: a registry problem, not a profile problem"
+          exit 1
+
       - name: Ruby syntax (every control + library)
         run: |
           set -uo pipefail
           fail=0
           for f in $(find controls libraries -name '*.rb' | sort); do
-            docker run --rm -v "$PWD:/work" -w /work --entrypoint sh "${AUDITOR_IMAGE}" \
+            docker run --rm --pull=never -v "$PWD:/work" -w /work --entrypoint sh "${AUDITOR_IMAGE}" \
               -c "/opt/cinc-workstation/embedded/bin/ruby -c '$f' >/dev/null" \
               || { echo "::error file=$f::ruby syntax error"; fail=1; }
           done
