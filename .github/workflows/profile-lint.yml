@@ -84,7 +84,7 @@ jobs:
             echo "::error::cinc-auditor check exited ${rc} — see output above."
             exit 1
           fi
-          echo "$out" | grep -q "Valid : *true" || { echo "::error::profile did not validate"; exit 1; }
+          grep -q "Valid : *true" <<<"$out" || { echo "::error::profile did not validate"; exit 1; }
           # A profile that loads ZERO controls validates happily. Assert the
           # count is non-zero so an empty or wrongly-scoped profile is caught.
           n=$(echo "$out" | sed -n 's/^Controls *: *\([0-9]*\).*/\1/p')
