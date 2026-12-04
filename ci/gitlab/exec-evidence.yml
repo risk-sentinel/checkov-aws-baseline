@@ -187,7 +187,8 @@ spec:
       set -euo pipefail
       hdf label set results.audited.json target="$TARGET" scan_type="$SCAN_TYPE" \
         -o results.final.json
-      hdf label show results.final.json | grep -q '^Component:' \
+      labels=$(hdf label show results.final.json)
+      grep -q '^Component:' <<<"$labels" \
         || { echo "ERROR: hdf label wrote no labels — no components in the document"; exit 1; }
 
     # 6 — third gate.
@@ -199,11 +200,12 @@ spec:
     # already wrote in step 2 — so this is a carry-across, not a conversion.
     #
     # Version-namespace trap: in the Heimdall/SAF world "HDF" means this
-    # exec-json shape, but in hdf-libs 3.4.1 `--to hdf@2` IS the CLI default and
-    # emits `baselines[]`, which Heimdall does not take. `--to hdf@1` reaches the
-    # right shape but drops resource_class, resource_id, resource_params,
-    # attributes, sha256, depends and waiver_data. Copying what we already have
-    # loses nothing.
+    # exec-json shape (`profiles[]`). The hdf CLI's default output is v3
+    # (`baselines[]`), which Heimdall does not take; `--to hdf@2` is its name for
+    # the exec-json shape, and there is no `hdf@1`. Converting back is still a
+    # round trip, and under hdf 3.4.1 it dropped resource_class, resource_id,
+    # resource_params, attributes, sha256, depends and waiver_data. Copying what
+    # we already have loses nothing.
     - |
       set -euo pipefail
       jq --slurpfile f results.final.json \
