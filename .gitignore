@@ -69,3 +69,20 @@ inspec.lock
 # they come straight back on the next `git add -A`.
 __pycache__/
 *.pyc
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
+
+# Machine-local agent notes. CLAUDE.md itself is tracked.
+CLAUDE.local.md
+
+# macOS Finder metadata
+.DS_Store
+
+# Local agent state stays untracked; the shared SessionStart hook is tracked.
+.claude/*
+!.claude/settings.json

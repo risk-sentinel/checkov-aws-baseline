@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "checkov_aws_baseline",
+  "project_id": "ffa412e3-10cb-474f-b249-6c57e4918771"
+}
